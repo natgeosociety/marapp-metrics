@@ -17,7 +17,6 @@
   specific language governing permissions and limitations under the License.
 """
 
-import functools
 
 import yaml
 
@@ -56,4 +55,8 @@ class Config:
 def deepgetattr(obj, attr, default=None, sep="."):
     """Recurse through an attribute chain to get the ultimate value."""
 
-    return functools.reduce(lambda o, key: o.get(key, default), attr.split(sep), obj)
+    for key in attr.split(sep):
+        if not isinstance(obj, dict) or key not in obj:
+            return default
+        obj = obj[key]
+    return obj

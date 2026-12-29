@@ -155,3 +155,9 @@ The following public assets serve as examples for different types of computation
 | `protected_areas` | https://www.protectedplanet.net/ |
 | `terrestrial_carbon` | https://developers.google.com/earth-engine/datasets/catalog/WCMC_biomass_carbon_density_v1_0 |
 | `tree_loss` | https://earthenginepartners.appspot.com/science-2013-global-forest/download_v1.5.html |
+
+### Configuration defaults
+
+A missing section in a dotted configuration path behaves like a missing final
+key. `Config.get_property` returns the supplied default, or raises
+`ConfigurationException` if no default is supplied.
